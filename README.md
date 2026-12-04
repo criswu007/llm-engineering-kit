@@ -14,7 +14,9 @@
 
 ## 2. 包内体系
 
-本包包含 **12 个常规工作流 + 4 个按需触发的专项工作流**：
+本包包含 **12 个常规工作流 + 5 个按需触发的专项工作流**：
+
+常规工作流使用 W01—W12 编号；专项工作流从 S01 独立编号，两套序号互不衔接。横向文档治理指南不属于工作流编号。
 
 ### 常规工作流
 
@@ -37,12 +39,13 @@
 
 | 编号 | 专项 | 典型触发条件 |
 |---|---|---|
-| S13 | 定时任务与调度设计 | Cron、周期/延迟/一次性任务、分布式调度、补跑 |
-| S14 | 性能与容量工程 | 并发、吞吐、延迟、资源瓶颈、容量规划 |
-| S15 | 数据库与数据迁移 | DDL、索引、SQL、生产迁移、数据修复和回滚 |
-| S16 | 安全与权限审查 | 认证、授权、信任边界、敏感数据、漏洞治理 |
+| S01 | 定时任务与调度设计 | Cron、周期/延迟/一次性任务、分布式调度、补跑 |
+| S02 | 性能与容量工程 | 并发、吞吐、延迟、资源瓶颈、容量规划 |
+| S03 | 数据库与数据迁移 | DDL、索引、SQL、生产迁移、数据修复和回滚 |
+| S04 | 安全与权限审查 | 认证、授权、信任边界、敏感数据、漏洞治理 |
+| S05 | 工程可视化与绘图设计 | 按需选择图形类型、模板和格式，生成并检查工程图示 |
 
-此外，`00-task-routing.md` 规定自动路由及组合工作流；`17-documentation-governance.md` 规定文档维护闭环。
+此外，`00-task-routing.md` 规定自动路由及组合工作流；`documentation-governance.md` 规定文档维护闭环。
 
 ## 3. 推荐使用方式
 
@@ -51,9 +54,10 @@
 - “梳理会议模块” → W01。
 - “新增会议预约功能” → W02 → W03 → W05/W06 → W09。
 - “解释页面点击后到数据库的完整链路” → W01，重点追踪页面、API、服务、消息和存储。
-- “每天凌晨清理过期数据” → S13 + W06；涉及数据结构迁移时再加入 S15。
+- “每天凌晨清理过期数据” → S01 + W06；涉及数据结构迁移时再加入 S03。
 - “Docker 容器启动失败” → W08；若最终涉及发布变更，再加入 W12。
-- “评估系统支持 10 万 WebSocket 连接” → S14 + W04，必要时 W09。
+- “评估系统支持 10 万 WebSocket 连接” → S02 + W04，必要时 W09。
+- “梳理跨服务会议流程并绘制时序图” → W01 + S05；图中事实以代码、配置和文档证据为准。
 - “检查这次代码改动” → W10，默认只审查不修改。
 
 工作流不是僵化流水线。简单任务只执行必要步骤，复杂任务可以串联，但不应为了流程而流程。
@@ -67,6 +71,7 @@
 - **最小必要设计**：新中间件、复杂分布式机制、大范围重构、生产数据变更等先确认。
 - **证据驱动**：区分已验证事实、推断、假设和建议。
 - **图文表达**：复杂逻辑优先用图、表、步进解释和具体样例。
+- **绘图流程**：S05 是按需调用的横向专项；直接生成可编辑源文件为默认方向，Computer Use 仅在需要视觉精修且当前 Desktop 能力可用时采用。
 - **文档闭环**：完成工作后核对并更新相关项目文档。
 
 ## 5. 文件结构
@@ -91,13 +96,29 @@ docs/
     ├── 10-code-review.md
     ├── 11-refactoring.md
     ├── 12-deployment-release.md
-    ├── 17-documentation-governance.md
+    ├── documentation-governance.md
     ├── specialties/
-    │   ├── 13-scheduled-jobs.md
-    │   ├── 14-performance-capacity.md
-    │   ├── 15-database-migration.md
-    │   └── 16-security-review.md
+    │   ├── 01-scheduled-jobs.md
+    │   ├── 02-performance-capacity.md
+    │   ├── 03-database-migration.md
+    │   ├── 04-security-review.md
+    │   └── 05-visualization-drawing.md
+    ├── drawing/
+    │   ├── README.md
+    │   ├── design-system.md
+    │   ├── format-selection.md
+    │   └── quality-check.md
     └── templates/
+        └── drawing/
+            ├── README.md
+            ├── diagram-delivery-template.md
+            ├── architecture-diagram-template.md
+            ├── business-flow-diagram-template.md
+            ├── data-flow-diagram-template.md
+            ├── data-model-diagram-template.md
+            ├── deployment-diagram-template.md
+            ├── sequence-diagram-template.md
+            └── state-machine-diagram-template.md
 ```
 
 ## 6. 自定义建议
@@ -105,3 +126,4 @@ docs/
 - 将项目特定的技术栈、构建命令、测试命令、目录结构和部署环境补充到项目根目录 `AGENTS.md`，不要把通用规范改成项目事实。
 - 将真实架构、接口和业务规则沉淀到项目自身文档，不要把项目业务知识写死在通用 Kit 中。
 - 使用过程中发现重复、冲突或不适合团队的规范，优先修订专项指南，再更新 AGENTS.md 的导航。
+- 绘图格式、工具和视觉 token 以 drawing/ 专项规范为准；具体字体、字号、颜色、渲染环境和 Desktop 操作能力须通过实例验证后再定稿。

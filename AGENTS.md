@@ -59,21 +59,23 @@
 | W11 | 重构与技术债治理 | 拆分、解耦、清理、迁移内部实现、降低复杂度 | `docs/ai-workflow/11-refactoring.md` |
 | W12 | 部署发布与运维变更 | Docker、环境配置、升级、发布、回滚、运维操作 | `docs/ai-workflow/12-deployment-release.md` |
 
-以下为按需触发的专项工作流。它们可以与上述任一工作流组合，不应强制用于无关任务：
+以下为按需触发的专项工作流，编号从 S01 独立递增，与 W01—W12 不共用序号。它们可以与上述任一工作流组合，不应强制用于无关任务：
 
-| 专项 | 触发场景 | 专项指南 |
-|---|---|---|
-| 定时任务与调度设计 | Cron、周期任务、延迟/一次性任务、批处理调度、任务编排 | `docs/ai-workflow/specialties/13-scheduled-jobs.md` |
-| 性能与容量工程 | 吞吐、延迟、并发、资源瓶颈、容量规划、压测 | `docs/ai-workflow/specialties/14-performance-capacity.md` |
-| 数据库与数据迁移 | 表结构、索引、SQL、数据修复、生产迁移、数据清洗 | `docs/ai-workflow/specialties/15-database-migration.md` |
-| 安全与权限审查 | 认证授权、敏感数据、漏洞、信任边界、安全加固 | `docs/ai-workflow/specialties/16-security-review.md` |
+| 编号 | 专项 | 触发场景 | 专项指南 |
+|---|---|---|---|
+| S01 | 定时任务与调度设计 | Cron、周期任务、延迟/一次性任务、批处理调度、任务编排 | `docs/ai-workflow/specialties/01-scheduled-jobs.md` |
+| S02 | 性能与容量工程 | 吞吐、延迟、并发、资源瓶颈、容量规划、压测 | `docs/ai-workflow/specialties/02-performance-capacity.md` |
+| S03 | 数据库与数据迁移 | 表结构、索引、SQL、数据修复、生产迁移、数据清洗 | `docs/ai-workflow/specialties/03-database-migration.md` |
+| S04 | 安全与权限审查 | 认证授权、敏感数据、漏洞、信任边界、安全加固 | `docs/ai-workflow/specialties/04-security-review.md` |
+| S05 | 工程可视化与绘图设计 | 复杂业务流程、系统架构、跨组件时序、数据链路、状态迁移、部署拓扑 | `docs/ai-workflow/specialties/05-visualization-drawing.md` |
 
 ### 3.1 路由原则
 
 - 先选择一个主要工作流，再识别确实需要的辅助工作流。
 - “梳理现状”默认走 W01；“判断应该做什么”走 W02；“决定如何设计”走 W03/W04；“直接实现”走 W05/W06/W07；“为什么出错”走 W08；“检查是否正确”走 W09/W10；“保持行为不变地改善结构”走 W11；“如何部署/升级”走 W12。
 - 用户要求“梳理现状后新增功能”时，通常按 W01 → W02 → W03 → W05/W06/W07 → W09 → 文档交付串联。
-- 用户要求“设计并实现定时任务”时，组合 W03 或 W06 与专项 13；不因出现 Cron 一词就默认需要分布式调度平台。
+- 任务涉及复杂流程、架构、跨组件交互、状态或数据链路图示时，按需组合 S05；绘图专项负责表达和交付，不替代主工作流对业务事实的分析，也不要求简单任务画图。
+- 用户要求“设计并实现定时任务”时，组合 W03 或 W06 与专项 S01；不因出现 Cron 一词就默认需要分布式调度平台。
 - 若用户只要求分析，不得擅自进入代码修改；若用户明确要求执行，可在确认必要边界后执行。
 - 任务意图清楚时直接路由，不反复要求用户选择分类。仅在关键业务决策无法合理假设时，提出最少且最重要的澄清问题。
 
@@ -210,6 +212,6 @@
 - 核心原则：`docs/ai-workflow/00-core-principles.md`
 - 路由与组合：`docs/ai-workflow/00-task-routing.md`
 - W01—W12：`docs/ai-workflow/01-existing-system-analysis.md` 至 `12-deployment-release.md`
-- 专项 13—16：`docs/ai-workflow/specialties/`
-- 文档治理：`docs/ai-workflow/17-documentation-governance.md`
+- 专项 S01—S05：`docs/ai-workflow/specialties/`
+- 横向文档治理：`docs/ai-workflow/documentation-governance.md`（不属于 W/S 工作流编号）
 - 通用模板：`docs/ai-workflow/templates/`

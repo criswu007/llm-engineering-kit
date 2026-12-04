@@ -2,6 +2,8 @@
 
 本目录是根目录 `AGENTS.md` 的专项规则库。根目录文件定义“必须遵守什么”和“应该读哪份指南”；本目录定义“某类任务具体怎么做”。
 
+常规工作流使用 W01—W12 编号；专项工作流从 S01 独立编号。横向文档治理不参与两套工作流编号。
+
 ## 阅读原则
 
 - 先读根目录 `AGENTS.md`。
@@ -33,18 +35,27 @@
 
 ### 按需触发的专项工作流
 
-- `specialties/13-scheduled-jobs.md` — 定时任务与调度设计。
-- `specialties/14-performance-capacity.md` — 性能与容量工程。
-- `specialties/15-database-migration.md` — 数据库与数据迁移。
-- `specialties/16-security-review.md` — 安全与权限审查。
+- `specialties/01-scheduled-jobs.md`（S01）— 定时任务与调度设计。
+- `specialties/02-performance-capacity.md`（S02）— 性能与容量工程。
+- `specialties/03-database-migration.md`（S03）— 数据库与数据迁移。
+- `specialties/04-security-review.md`（S04）— 安全与权限审查。
+- `specialties/05-visualization-drawing.md`（S05）— 工程可视化与绘图设计，按需与主工作流组合。
+
+### 绘图规范与模板
+
+- `drawing/README.md`：规范入口与当前待实例验证项。
+- `drawing/design-system.md`：统一基础视觉语言与各图类型的继承关系。
+- `drawing/format-selection.md`：可编辑源文件、导出格式及 Desktop 工具选择原则。
+- `drawing/quality-check.md`：逻辑、视觉、文件和工程交付检查。
+- `templates/drawing/`：通用交付模板及架构、流程、时序、部署、数据模型、状态机、数据流图模板。
 
 ### 横向规范
 
-- `17-documentation-governance.md` — 文档分类、维护、ADR 和一致性检查。
+- `documentation-governance.md` — 横向文档分类、维护、ADR 和一致性检查，不属于 W/S 工作流。
 
 ## 模板目录
 
-`templates/` 提供任务简报、现状分析、需求、系统设计、页面、第三方对接、定时任务、故障、测试、代码评审、ADR、数据库迁移、发布验收等模板。
+`templates/` 提供任务简报、现状分析、需求、系统设计、页面、第三方对接、定时任务、故障、测试、代码评审、ADR、数据库迁移、发布验收及工程绘图模板。
 
 ## 输出质量底线
 
